@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A-1 Truss | Homepage design options</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/images/logo-colour.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter",system-ui,sans-serif;background:#052636;color:#d3dee3;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px}
+img.logo{height:84px;margin-bottom:26px}
+h1{font-family:"Manrope",sans-serif;font-weight:800;color:#fff;font-size:clamp(28px,4vw,42px);text-align:center;letter-spacing:-.02em}
+p.sub{margin:10px 0 40px;text-align:center}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:20px}
+a.o{display:block;text-decoration:none;background:#083850;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:30px;transition:.25s}
+a.o:hover{border-color:#d8b068;transform:translateY(-4px)}
+a.o small{font-family:"Manrope",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#d8b068}
+a.o b{display:block;font-family:"Manrope",sans-serif;font-size:24px;color:#fff;margin:8px 0}
+a.o span{font-size:15px}
+@media(max-width:720px){.opts{grid-template-columns:minmax(0,1fr);width:100%}}
+</style>
+</head>
+<body>
+<img class="logo" src="assets/images/logo-white.png" alt="A-1 Truss">
+<h1>Homepage design options</h1>
+<p class="sub">Two directions for the new a-1truss.ca</p>
+<div class="opts">
+  <a class="o" href="home1.html"><small>Home 1</small><b>Bold &amp; creative</b><span>Dark, big type, drone video hero and an interactive product index.</span></a>
+  <a class="o" href="home2.html"><small>Home 2</small><b>Professional &amp; modern</b><span>Clean and light, with a hero slider and tabbed product explorer.</span></a>
+</div>
+</body>
+</html>
