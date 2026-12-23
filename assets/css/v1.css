@@ -28,8 +28,9 @@ a{color:inherit;text-decoration:none}
 .hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,padding .3s;padding:22px 0}
 .hdr.stuck{background:rgba(11,17,20,.94);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line)}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo img{height:62px;width:auto}
-.hdr.stuck .logo img{height:50px}
+.logo{display:block;color:var(--bone)}
+.logo .lg-svg{height:48px;width:auto;display:block;transition:height .3s}
+.hdr.stuck .logo .lg-svg{height:40px}
 .nav{display:flex;gap:34px;font-family:var(--cond);font-weight:600;font-size:17px;letter-spacing:.14em;text-transform:uppercase}
 .nav a{position:relative;padding:6px 0}
 .nav a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:width .25s}
@@ -43,7 +44,7 @@ a{color:inherit;text-decoration:none}
 .drawer{position:fixed;inset:0;z-index:60;background:var(--ink);transform:translateX(100%);transition:transform .4s;display:flex;flex-direction:column;padding:28px 24px;gap:8px}
 .drawer.open{transform:none}
 .drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.drawer-top img{height:52px}
+.drawer-top .lg-svg{height:40px;color:var(--bone)}
 .drawer-x{width:48px;height:48px;border:1px solid var(--line);background:none;color:var(--bone);font-size:28px;cursor:pointer}
 .drawer a.dl{font-family:var(--disp);font-size:44px;text-transform:uppercase;border-bottom:1px solid var(--line);padding:10px 0}
 .drawer .btn{margin-top:24px;justify-content:center}
@@ -160,7 +161,7 @@ a{color:inherit;text-decoration:none}
 .comm-card p{color:var(--mute);margin-bottom:28px}
 .give-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .give-list li{display:flex;align-items:center;gap:14px;background:var(--ink-2);padding:16px;font-family:var(--cond);font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.04em;line-height:1.15}
-.give-list .lg{width:64px;height:48px;flex:none;background:#fff;display:grid;place-items:center;padding:6px}
+.give-list .lg{width:96px;height:62px;flex:none;background:#fff;display:grid;place-items:center;padding:6px}
 .give-list .lg img{max-height:100%;max-width:100%;object-fit:contain}
 .assoc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .assoc div{background:var(--teal);aspect-ratio:3/2;display:grid;place-items:center;padding:18px;transition:background .25s}
@@ -190,7 +191,7 @@ a{color:inherit;text-decoration:none}
 /* footer */
 .ftr{background:var(--ink);padding:70px 0 30px;border-top:4px solid var(--gold)}
 .ftr-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px}
-.ftr-logo{height:74px;width:auto;margin-bottom:20px}
+.ftr-logo{height:110px;width:auto;margin-bottom:22px;color:var(--bone);display:block}
 .ftr p,.ftr li{color:var(--mute);font-size:16px}
 .ftr h4{font-family:var(--cond);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:15px;color:var(--gold);margin-bottom:16px}
 .ftr ul{list-style:none;display:grid;gap:8px}
@@ -229,7 +230,8 @@ a{color:inherit;text-decoration:none}
 @media (max-width:720px){
   body{font-size:17px}
   .wrap{width:min(var(--max),100% - 36px)}
-  .logo img{height:50px}
+  .logo .lg-svg{height:38px}
+  .hdr.stuck .logo .lg-svg{height:34px}
   .hero{padding:130px 0 80px}
   .hero h1 .out{-webkit-text-stroke:1.5px var(--gold)}
   .hero-btns .btn{flex:1 1 100%;justify-content:center}
