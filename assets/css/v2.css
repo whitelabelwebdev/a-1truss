@@ -416,3 +416,33 @@ h1,h2,h3,h4{font-family:var(--head);color:var(--ink);line-height:1.12;letter-spa
 @media (max-width:860px){.topbar .tb-badge{display:none}}
 @media (max-width:560px){.topbar .tb-l .tb-mail{display:none}}
 @media (max-width:1120px) and (min-width:1001px){.nav{gap:0}.nav a{padding:10px 8px;font-size:14.5px}.logo .lg-svg{height:40px}.btn-call{padding:0;width:46px;height:46px;justify-content:center;border-radius:10px}.btn-call span{display:none}}
+
+/* mobile polish */
+.credit a{color:var(--gold)}.credit a:hover{text-decoration:underline}
+.give .lg img{max-width:100%}
+.hs-dot{height:24px;background:transparent}
+.hs-dot:before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:4px;background:rgba(255,255,255,.3)}
+.hs-dot:after{top:10px;bottom:auto;height:4px;border-radius:4px}
+.totop{padding:8px 0}
+@media (max-width:720px){
+  .topbar .wrap{padding:4px 0}
+  .tb-l a,.tb-r a.tb-soc{min-height:36px;min-width:36px;justify-content:center}
+  .tb-l a{justify-content:flex-start}
+  .hs-copy .tag{font-size:12px}
+  .hs-copy h1,.hs-copy h2{font-size:clamp(30px,8.6vw,40px)}
+  .hb b{font-size:18px}
+  .h2{font-size:clamp(28px,7.6vw,36px)}
+  .give .lg{width:96px;height:56px;justify-content:center}
+  .give div{gap:14px;padding:16px}
+  .ftr-cta h3{font-size:22px}
+  .ftr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
+  .ftr-grid>.ftr-brand,.ftr-grid>div:last-child{grid-column:1/-1}
+  .ftr ul{gap:11px}
+  .ftr-bot{flex-direction:column;gap:6px}
+  .about-media .yr-card{left:14px;top:14px;padding:12px 16px}
+  .about-media .yr-card b{font-size:28px}
+  .cust-in h3{font-size:24px}
+  .drawer a.dl{font-size:22px;padding:12px 0}
+}
+.credit a{display:inline-block;padding:8px 0}
+@media (max-width:1000px){.tb-l a,.tb-r a.tb-soc{min-height:36px;min-width:36px}.tb-r a.tb-soc{justify-content:center}}
