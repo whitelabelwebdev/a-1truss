@@ -262,3 +262,19 @@ a{color:inherit;text-decoration:none}
   .mcall svg{width:20px;height:20px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.truss-svg path,.truss-svg line{stroke-dashoffset:0}}
+
+/* product boxes */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.pcard{display:flex;flex-direction:column;background:var(--ink-3);border:1px solid var(--line);transition:border-color .3s,transform .3s}
+.pcard:hover{border-color:var(--gold);transform:translateY(-6px)}
+.pimg{display:block;overflow:hidden;aspect-ratio:4/3;border-bottom:3px solid var(--gold)}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pcard:hover .pimg img{transform:scale(1.07)}
+.pcard .pbody{display:flex;flex-direction:column;gap:10px;padding:24px 22px 26px;flex:1}
+.pcard b{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1;color:var(--bone)}
+.pcard span span,.pcard .pbody>span{color:var(--mute);font-size:16px;line-height:1.55}
+.pcard em{margin-top:auto;padding-top:8px;font-style:normal;font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--gold);display:inline-flex;align-items:center;gap:8px}
+.pcard em svg{width:16px;height:16px;transition:transform .25s}
+.pcard:hover em svg{transform:translateX(4px)}
+@media (max-width:1100px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}.pcard b{font-size:26px}}

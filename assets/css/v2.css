@@ -316,3 +316,19 @@ h1,h2,h3,h4{font-family:var(--head);color:var(--ink);line-height:1.12;letter-spa
   .mcall svg{width:19px;height:19px;color:var(--gold)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* product boxes */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pbox{display:flex;flex-direction:column;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);transition:box-shadow .3s,transform .3s,border-color .3s}
+.pbox:hover{transform:translateY(-6px);box-shadow:var(--sh);border-color:transparent}
+.pbox .pimg{display:block;aspect-ratio:16/11;overflow:hidden}
+.pbox .pimg img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pbox:hover .pimg img{transform:scale(1.06)}
+.pbox .pbody{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1}
+.pbox h3{font-size:20px}
+.pbox .pbody>span{font-size:15px;line-height:1.6}
+.pbox em{margin-top:auto;padding-top:6px;font-style:normal;font-family:var(--head);font-weight:700;font-size:15px;color:var(--navy);display:inline-flex;align-items:center;gap:8px}
+.pbox em svg{width:16px;height:16px;color:var(--gold-t);transition:transform .25s}
+.pbox:hover em svg{transform:translateX(4px)}
+@media (max-width:1100px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}}
