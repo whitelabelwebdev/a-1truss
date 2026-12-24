@@ -327,3 +327,45 @@ a{color:inherit;text-decoration:none}
 @media (max-width:380px){.hero h1{font-size:40px}.pillar h3{font-size:19px}}
 .credit a{display:inline-block;padding:8px 0}
 @media (max-width:720px){.hero h1{font-size:clamp(38px,11vw,48px)}}
+
+/* blueprint overlay on product boxes */
+.bp{position:absolute;inset:12px;z-index:1;pointer-events:none;opacity:0;transition:opacity .45s;
+  background:
+   linear-gradient(var(--gold),var(--gold)) left top/18px 1.5px no-repeat,linear-gradient(var(--gold),var(--gold)) left top/1.5px 18px no-repeat,
+   linear-gradient(var(--gold),var(--gold)) right top/18px 1.5px no-repeat,linear-gradient(var(--gold),var(--gold)) right top/1.5px 18px no-repeat,
+   linear-gradient(var(--gold),var(--gold)) left bottom/18px 1.5px no-repeat,linear-gradient(var(--gold),var(--gold)) left bottom/1.5px 18px no-repeat,
+   linear-gradient(var(--gold),var(--gold)) right bottom/18px 1.5px no-repeat,linear-gradient(var(--gold),var(--gold)) right bottom/1.5px 18px no-repeat,
+   linear-gradient(rgba(224,178,94,.13) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(224,178,94,.13) 1px,transparent 1px) 0 0/28px 28px}
+.bx:hover .bp,.bx:focus-visible .bp{opacity:1}
+.bp-line{position:absolute;left:22px;right:22px;top:64px;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.7,.2,1) .1s}
+.bp-line:before,.bp-line:after{content:"";position:absolute;top:-7px;width:1.5px;height:15px;background:var(--gold)}
+.bp-line:before{left:0}.bp-line:after{right:0}
+.bx:hover .bp-line,.bx:focus-visible .bp-line{transform:scaleX(1)}
+.bp-line em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold);background:var(--ink);padding:4px 10px;white-space:nowrap;border:1px solid rgba(224,178,94,.5)}
+.bx.banner .bp-line{top:auto;bottom:18px;left:40px;right:40px}
+@media (hover:none){.bp{opacity:1;background-size:18px 1.5px,1.5px 18px,18px 1.5px,1.5px 18px,18px 1.5px,1.5px 18px,18px 1.5px,1.5px 18px,0 0,0 0}.bp-line{transform:scaleX(1)}}
+
+/* statement fills as you scroll */
+.fillw .w{color:transparent;-webkit-text-stroke:1.2px rgba(243,239,231,.55);transition:color .35s,-webkit-text-stroke-color .35s}
+.fillw .w.lit{color:var(--bone);-webkit-text-stroke-color:transparent}
+.fillw .g .w{-webkit-text-stroke-color:rgba(224,178,94,.6)}
+.fillw .g .w.lit{color:var(--gold)}
+
+/* truss dividers */
+.truss-div{padding:0;background:var(--ink)}
+.truss-div svg{display:block;width:100%;height:46px}
+.truss-div path{fill:none;stroke:var(--gold);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.6,.1,.2,1)}
+.truss-div path+path{transition-delay:.5s;opacity:.7}
+.truss-div.in path{stroke-dashoffset:0}
+.truss-div.rv{opacity:1;transform:none}
+
+/* scroll-driven gallery (desktop) */
+.gal-prog{height:2px;background:var(--line);margin-top:26px;display:none}
+.gal-prog span{display:block;height:100%;width:0;background:var(--gold)}
+.gallery.pin{padding-top:0}
+.gallery.pin .gal-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:70px}
+.gallery.pin .gal-track{overflow:visible;scroll-snap-type:none;cursor:default;will-change:transform;padding-bottom:0}
+.gallery.pin .gal-nav{display:none}
+.gallery.pin .gal-prog{display:block}
+.gallery.pin .gal-item img{height:min(460px,52vh)}
+@media (prefers-reduced-motion:reduce){.fillw .w{color:var(--bone)!important;-webkit-text-stroke:0}.fillw .g .w{color:var(--gold)!important}}

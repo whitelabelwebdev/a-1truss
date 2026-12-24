@@ -98,11 +98,98 @@
   if(cnt.length && 'IntersectionObserver' in window){
     var co=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting) return; co.unobserve(e.target);
-      var el=e.target, to=+el.dataset.to, t0=null, d=1600;
-      var tick=function(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/d); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick); };
+      var el=e.target, to=+el.dataset.to, fr=+(el.dataset.from||0), t0=null, d=1600;
+      var tick=function(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/d); el.textContent=Math.round(fr+(to-fr)*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
     })},{threshold:.5});
     cnt.forEach(function(c){co.observe(c)});
+  }
+
+  /* V2: house cutaway */
+  var cut=$('#where');
+  if(cut){
+    var setK=function(k){
+      $$('.hot,.chip,.cp',cut).forEach(function(e){e.classList.toggle('on',e.dataset.k===k)});
+      $$('.c-part',cut).forEach(function(e){e.classList.toggle('on',e.getAttribute('data-k')===k)});
+    };
+    $$('.hot,.chip',cut).forEach(function(b){
+      b.addEventListener('click',function(){setK(b.dataset.k); if(b.classList.contains('chip')&&window.innerWidth<=1000){ var p=$('.cut-panel',cut); p.scrollIntoView({behavior:'smooth',block:'nearest'}); }});
+      if(b.classList.contains('hot')) b.addEventListener('mouseenter',function(){ if(window.matchMedia('(hover:hover)').matches) setK(b.dataset.k); });
+    });
+    setK('roof');
+  }
+
+  /* V2: gallery filter */
+  var bento=$('#bento');
+  if(bento){
+    $$('.gf button').forEach(function(b){
+      b.addEventListener('click',function(){
+        var f=b.dataset.f;
+        $$('.gf button').forEach(function(x){x.classList.toggle('on',x===b)});
+        bento.classList.toggle('is-f',f!=='all');
+        $$('figure',bento).forEach(function(fig){
+          var show=f==='all'||fig.dataset.cat===f;
+          fig.classList.toggle('hide',!show);
+          fig.classList.remove('pop'); if(show){ void fig.offsetWidth; fig.classList.add('pop'); }
+        });
+      });
+    });
+  }
+
+  /* V1: statement fills word by word */
+  var fw=$('.fillw');
+  if(fw){
+    var wrapWords=function(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(p){
+            if(!p) return;
+            if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));return;}
+            var s=document.createElement('span');s.className='w';s.textContent=p;frag.appendChild(s);
+          });
+          node.replaceChild(frag,n);
+        } else if(n.nodeType===1) wrapWords(n);
+      });
+    };
+    wrapWords(fw);
+    var ws=$$('.w',fw);
+    var paint=function(){
+      var r=fw.getBoundingClientRect(), vh=window.innerHeight;
+      var p=Math.min(1,Math.max(0,(vh*.85-r.top)/(vh*.55)));
+      var n=Math.round(p*ws.length);
+      ws.forEach(function(w,i){w.classList.toggle('lit',i<n)});
+    };
+    window.addEventListener('scroll',paint,{passive:true}); paint();
+  }
+
+  /* V1: pinned horizontal gallery on desktop */
+  var gal=$('#gallery'), track=$('#galTrack'), bar=$('#galBar');
+  if(gal && track && gal.classList && window.matchMedia){
+    var mq=window.matchMedia('(min-width:1001px) and (hover:hover) and (prefers-reduced-motion:no-preference)');
+    var dist=0;
+    var setup=function(){
+      if(mq.matches){
+        gal.classList.add('pin');
+        track.style.transform='';
+        dist=Math.max(0,track.scrollWidth-window.innerWidth);
+        gal.style.height=(window.innerHeight+dist*.6)+'px';
+        move();
+      } else {
+        gal.classList.remove('pin'); gal.style.height=''; track.style.transform='';
+      }
+    };
+    var move=function(){
+      if(!gal.classList.contains('pin')) return;
+      var r=gal.getBoundingClientRect();
+      var p=Math.min(1,Math.max(0,-r.top/Math.max(1,dist*.6)));
+      track.style.transform='translate3d('+(-p*dist)+'px,0,0)';
+      if(bar) bar.style.width=(p*100)+'%';
+    };
+    window.addEventListener('scroll',move,{passive:true});
+    window.addEventListener('resize',setup);
+    window.addEventListener('load',setup);
+    setup();
   }
 
   $$('.yr').forEach(function(y){y.textContent=new Date().getFullYear()});
