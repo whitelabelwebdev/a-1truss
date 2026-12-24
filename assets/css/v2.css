@@ -495,3 +495,12 @@ h1,h2,h3,h4{font-family:var(--head);color:var(--ink);line-height:1.12;letter-spa
 .ftr-mark{font-family:var(--head);font-weight:800;font-size:clamp(64px,15.5vw,230px);line-height:.8;letter-spacing:-.04em;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(216,176,104,.22);margin:56px 0 -10px;white-space:nowrap;overflow:hidden;user-select:none;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0));-webkit-background-clip:text;background-clip:text}
 @media (max-width:720px){.bento.is-f{grid-auto-rows:150px;grid-template-columns:repeat(2,minmax(0,1fr))}.gf{margin:-6px 0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.gf button{padding:8px 10px;font-size:13px}.ftr-mark{margin-top:40px;-webkit-text-stroke-width:.8px}}
 .bento{grid-auto-flow:dense}
+/* responsive fixes */
+.hs-dot{height:32px}
+.hs-dot:before,.hs-dot:after{top:14px}
+@media (max-width:1180px){.tb-l a,.tb-r a.tb-soc{min-height:36px;display:inline-flex;align-items:center}.tb-r a.tb-soc{min-width:36px;justify-content:center}}
+@media (max-width:720px){.hot{width:38px;height:38px;margin:-19px 0 0 -19px}.hot span{inset:10px}}
+@media (max-height:500px){.drawer a.dl{font-size:18px;padding:8px 0}.dprod a{padding:3px 0;font-size:14px}}
+@media (max-width:720px){.hs-dot{width:36px}}
+.ftr-mark{font-size:clamp(44px,15vw,230px)}
+@media (max-width:400px){.cb-row b{font-size:15.5px}.cb-l{padding:34px 18px}.cb-row{padding:14px;gap:12px}.cb-row .ic{width:42px;height:42px}}

@@ -369,3 +369,9 @@ a{color:inherit;text-decoration:none}
 .gallery.pin .gal-prog{display:block}
 .gallery.pin .gal-item img{height:min(460px,52vh)}
 @media (prefers-reduced-motion:reduce){.fillw .w{color:var(--bone)!important;-webkit-text-stroke:0}.fillw .g .w{color:var(--gold)!important}}
+/* responsive fixes */
+.drawer{overflow-y:auto}
+@media (max-width:1180px){.since-badge{left:0}}
+@media (max-height:500px){.drawer a.dl{font-size:30px;padding:6px 0}.drawer-top{margin-bottom:14px}}
+@media (hover:none),(max-width:620px){.bx.banner .bp-line{display:none}}
+@media (max-width:400px){.ftr-grid{grid-template-columns:minmax(0,1fr)}}
